@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "rooms": {
+      "famille": {
+        ".read": true,
+        ".write": true
+      }
+    }
+  }
+}
