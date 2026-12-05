@@ -142,3 +142,95 @@ button { font: inherit; cursor: pointer; border: 0; color: inherit; }
 #mode { display: flex; gap: 10px; align-items: center; }
 #son.attention { background: var(--accent); color: #2a1a00; border: 0; animation: pulse 1.2s ease-in-out infinite; }
 @keyframes pulse { 50% { transform: scale(1.06); box-shadow: 0 0 0 6px rgba(255, 204, 51, 0.3); } }
+
+/* Menu de la télé */
+.jeux { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+.jeu { display: flex; gap: 16px; align-items: center; padding: 18px 20px; border-radius: 20px; background: var(--card); border: 2px solid var(--line); color: var(--txt); text-decoration: none; font-size: 20px; transition: 0.15s; }
+.jeu:hover { border-color: var(--accent); transform: translateY(-3px); background: rgba(255, 255, 255, 0.12); }
+.j-emoji { font-size: 48px; }
+
+/* ======================= Course de rennes ======================= */
+.piste { display: flex; flex-direction: column; gap: 1.2vh; width: 100%; }
+.couloir { display: grid; grid-template-columns: 180px 1fr 50px; align-items: center; gap: 12px; }
+.c-nom { text-align: right; font-size: 22px; }
+.c-track { position: relative; height: 8.5vh; min-height: 46px; border-radius: 14px;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,0.07) 0 40px, rgba(255,255,255,0.03) 40px 80px);
+  border-bottom: 4px solid var(--c); }
+.renne { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 70px; text-align: center; transition: left 0.25s linear; }
+.r-emoji { display: inline-block; font-size: 6vh; transform: scaleX(-1); animation: galop 0.35s ease-in-out infinite alternate; }
+.r-rang { position: absolute; top: -1.5vh; right: -10px; font-size: 3.5vh; }
+.arrivee { font-size: 5vh; }
+@keyframes galop { from { transform: scaleX(-1) translateY(0) rotate(-4deg); } to { transform: scaleX(-1) translateY(-6px) rotate(4deg); } }
+.compte-overlay { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(26, 20, 70, 0.55); z-index: 5; }
+.compte-num { font-size: 40vh; font-weight: 900; color: var(--accent); text-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+.pulse-num { animation: pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.podium { display: grid; grid-template-columns: repeat(3, 220px); justify-content: center; align-items: end; gap: 20px; }
+.marche { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 24px; animation: rise 0.6s both; }
+.m-emoji { font-size: 70px; }
+.m-bloc { width: 100%; background: var(--c); color: #1a1446; font-size: 60px; font-weight: 900; text-align: center; border-radius: 16px 16px 0 0; }
+.m1 .m-bloc { height: 26vh; } .m2 .m-bloc { height: 18vh; } .m3 .m-bloc { height: 12vh; }
+.m1 { animation-delay: 0.6s; } .m2 { animation-delay: 0.3s; }
+.scores { background: var(--card); border-radius: 18px; padding: 14px 20px; margin: 16px auto 0; max-width: 560px; width: 100%; }
+.scores h3 { margin: 0 0 8px; }
+.score-ligne { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px; padding: 4px 0; font-size: 18px; }
+.course-tel { margin-top: 16px; min-height: 70vh; border-radius: 28px; background: var(--c); color: #1a1446; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.course-tel:active { filter: brightness(1.1); }
+.ct-titre { font-size: 48px; font-weight: 900; }
+.ct-sous { font-size: 18px; font-weight: 700; }
+.ct-jauge { width: 80%; height: 28px; border-radius: 14px; background: rgba(26, 20, 70, 0.25); overflow: hidden; }
+.ct-jauge div { height: 100%; background: #1a1446; transition: width 0.1s; }
+.score-ligne .chip { justify-self: start; }
+.m1 .m-bloc { height: 20vh; } .m2 .m-bloc { height: 14vh; } .m3 .m-bloc { height: 9vh; }
+.m-emoji { font-size: 54px; }
+.m-bloc { font-size: 48px; }
+
+/* ======================= L'imposteur ======================= */
+.regles { margin-top: 24px; font-size: 21px; line-height: 1.4; }
+.regles p { margin: 8px 0; }
+.big-txt { font-size: 24px; }
+.ordre { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; font-size: 28px; margin-top: 2vh; }
+.o-item { display: flex; align-items: center; gap: 10px; animation: rise 0.5s both; }
+.o-num { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #1a1446; display: grid; place-items: center; font-weight: 900; }
+.verdict { text-align: center; animation: pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.v-nom { font-size: clamp(50px, 8vw, 110px); font-weight: 900; color: var(--accent); }
+.v-mots { display: flex; gap: 24px; justify-content: center; margin: 12px 0; }
+.mot-carte { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 12px 28px; display: flex; flex-direction: column; font-size: 18px; }
+.mot-carte b { font-size: 36px; }
+.mot-carte.imp { border-color: #ff5c8a; }
+.v-texte { font-size: 30px; font-weight: 800; margin: 8px 0; }
+.gains { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; font-size: 22px; }
+.mot-secret { margin: 18px 0 10px; height: 34vh; border-radius: 24px; background: var(--card); border: 3px dashed var(--accent);
+  display: grid; place-items: center; text-align: center; padding: 20px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+.mot-secret .ms-mot { display: none; font-size: 44px; font-weight: 900; color: var(--accent); }
+.mot-secret .ms-cache { font-size: 20px; font-weight: 700; }
+.mot-secret.visible { background: rgba(255, 204, 51, 0.12); border-style: solid; }
+.mot-secret.visible .ms-mot { display: block; }
+.mot-secret.visible .ms-cache { display: none; }
+.scores-ligne { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; font-size: 18px; margin-top: 14px; }
+.verdict .v-nom { font-size: clamp(40px, 6vw, 84px); }
+
+/* ======================= Téléphone dessiné ======================= */
+.chrono { font-size: 15vh; font-weight: 900; text-align: center; color: var(--accent); line-height: 1; }
+.chrono.urgent, .chrono-tel.urgent { color: #ff6b6b; animation: pop 0.5s ease infinite alternate; }
+.etape-haut { display: flex; justify-content: space-between; align-items: center; }
+.chrono-tel { font-weight: 900; font-size: 20px; color: var(--accent); }
+.phone textarea, .phone input#txt { width: 100%; font: inherit; font-size: 18px; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: rgba(0, 0, 0, 0.25); color: var(--txt); resize: none; margin-top: 8px; }
+.a-dessiner { background: var(--card); border-radius: 14px; padding: 10px 14px; margin: 10px 0; font-size: 17px; }
+.a-dessiner b { color: var(--accent); }
+#toile { width: 100%; aspect-ratio: 1; background: #fff; border-radius: 16px; touch-action: none; display: block; }
+.outils { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-top: 10px; }
+.couleur { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.3); padding: 0; font-size: 16px; }
+.couleur.active { border-color: var(--accent); transform: scale(1.15); }
+.couleur.gomme { background: #fff; }
+.taille { width: 44px; height: 44px; border-radius: 12px; background: var(--card); display: grid; place-items: center; border: 2px solid transparent; }
+.taille span { background: #fff; border-radius: 50%; display: block; }
+.taille.active { border-color: var(--accent); }
+.a-deviner { width: 100%; border-radius: 16px; margin: 10px 0; background: #fff; }
+.vide { padding: 30px; text-align: center; color: var(--muted); background: var(--card); border-radius: 16px; margin: 10px 0; }
+.album { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; align-items: start; width: 100%; }
+.carte { background: var(--card); border-radius: 18px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.carte.nouveau { animation: pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); outline: 3px solid var(--accent); }
+.carte img { width: 100%; max-height: 28vh; object-fit: contain; border-radius: 12px; background: #fff; }
+.c-qui { font-size: 16px; }
+.bulle { background: #fff; color: #1a1446; border-radius: 14px; padding: 14px; font-size: clamp(18px, 1.8vw, 28px); font-weight: 800; }

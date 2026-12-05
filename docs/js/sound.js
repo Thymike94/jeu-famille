@@ -158,3 +158,48 @@ export function victoire() {
   [261.63, 329.63, 392].forEach((f) => tone(f, 1.8, { type: "sawtooth", vol: 0.05, when: 1.4, attack: 0.05 }));
   setTimeout(crash, 1400);
 }
+
+// ------------------------- Sons supplémentaires -------------------------
+
+// Bip du compte à rebours (aigu = départ)
+export function bip(aigu = false) {
+  tone(aigu ? 1046.5 : 523.25, aigu ? 0.6 : 0.25, { type: "square", vol: 0.15 });
+}
+
+// Grelots de traîneau (un "secouement")
+export function grelots() {
+  for (let i = 0; i < 3; i++) {
+    tone(2600 + Math.random() * 900, 0.12, { type: "triangle", vol: 0.05, when: i * 0.03 });
+  }
+  noise(0.08, { vol: 0.06, filter: "highpass", freq: 6000 });
+}
+
+// "Ding" quand quelqu'un passe la ligne d'arrivée
+export function ding(rang = 1) {
+  const f = [1318.5, 1174.7, 1046.5, 987.8][Math.min(rang - 1, 3)];
+  tone(f, 0.5, { type: "sine", vol: 0.3 });
+  tone(f * 2, 0.4, { type: "sine", vol: 0.08 });
+}
+
+// Petite mélodie "Vive le vent" (domaine public) pour accompagner la course
+export function viveLeVent() {
+  const E = 659.25, G = 783.99, C = 523.25, D = 587.33, F = 698.46;
+  const notes = [
+    [E, 1], [E, 1], [E, 2], [E, 1], [E, 1], [E, 2], [E, 1], [G, 1], [C, 1.5], [D, 0.5], [E, 4],
+    [F, 1], [F, 1], [F, 1.5], [F, 0.5], [F, 1], [E, 1], [E, 1], [E, 0.5], [E, 0.5], [E, 1], [D, 1], [D, 1], [E, 1], [D, 2], [G, 2],
+  ];
+  const beat = 0.16;
+  let t = 0;
+  for (const [f, d] of notes) {
+    tone(f, d * beat * 0.9, { type: "square", vol: 0.06, when: t });
+    tone(f / 2, d * beat * 0.9, { type: "triangle", vol: 0.08, when: t });
+    t += d * beat;
+  }
+  return t; // durée en secondes
+}
+
+// Son de "révélation" (montée)
+export function montee() {
+  tone(200, 1.2, { type: "sawtooth", vol: 0.08, slideTo: 1200 });
+  noise(1.2, { vol: 0.12, filter: "bandpass", freq: 1200, q: 0.5 });
+}

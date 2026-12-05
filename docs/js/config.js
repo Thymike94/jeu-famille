@@ -71,3 +71,85 @@ export const QUESTIONS = [
   "se faire avoir par une arnaque par SMS",
   "devenir président de la République",
 ];
+
+// =====================================================================
+//  L'IMPOSTEUR : paires de mots proches (un mot pour tout le monde,
+//  l'autre pour l'imposteur — le jeu tire au hasard lequel est lequel)
+// =====================================================================
+export const MOTS_IMPOSTEUR = [
+  ["bûche", "galette des rois"],
+  ["sapin", "palmier"],
+  ["Père Noël", "Saint Nicolas"],
+  ["huîtres", "moules"],
+  ["ski", "luge"],
+  ["chocolat", "caramel"],
+  ["guirlande", "collier"],
+  ["cheminée", "barbecue"],
+  ["renne", "cheval"],
+  ["champagne", "cidre"],
+  ["foie gras", "pâté"],
+  ["neige", "pluie"],
+  ["bonnet", "casquette"],
+  ["raclette", "fondue"],
+  ["papier cadeau", "journal"],
+  ["chaussettes", "gants"],
+  ["plage", "piscine"],
+  ["chat", "lapin"],
+  ["pizza", "tarte flambée"],
+  ["vélo", "trottinette"],
+  ["avion", "fusée"],
+  ["dentiste", "coiffeur"],
+  ["café", "thé"],
+  ["téléphone", "talkie-walkie"],
+  ["boulangerie", "pâtisserie"],
+  ["marmotte", "hérisson"],
+  ["football", "rugby"],
+  ["mariage", "anniversaire"],
+  ["cinéma", "théâtre"],
+  ["château", "cathédrale"],
+  ["pyjama", "peignoir"],
+  ["crêpe", "gaufre"],
+  ["moustache", "barbe"],
+  ["hôpital", "pharmacie"],
+  ["camping", "hôtel"],
+  ["sorcière", "fée"],
+  ["violon", "guitare"],
+  ["escargot", "grenouille"],
+  ["lunettes", "jumelles"],
+  ["Tour Eiffel", "Arc de Triomphe"],
+];
+
+// =====================================================================
+//  LA COURSE DE RENNES
+// =====================================================================
+export const RENNES_LONGUEUR = 80; // nombre de secousses pour finir une course
+
+// =====================================================================
+//  LE TÉLÉPHONE DESSINÉ
+// =====================================================================
+// Temps (en secondes) pour chaque étape
+export const DESSIN_TEMPS = { phrase: 45, dessin: 80, devine: 40 };
+
+// Idées de phrases de départ (bouton 🎲 sur le téléphone)
+export const DESSIN_IDEES = [
+  "Le Père Noël coincé dans la cheminée",
+  "Papy fait du ski en maillot de bain",
+  "Un chat qui mange toute la bûche",
+  "Un renne qui fait du roller",
+  "Mamie qui gagne au loto",
+  "Un bonhomme de neige qui bronze à la plage",
+  "Le sapin qui prend feu",
+  "Un dinosaure qui ouvre ses cadeaux",
+  "Tonton qui s'endort dans la purée",
+  "Un pingouin qui conduit un camion",
+  "La dinde qui s'échappe du four",
+  "Un lutin qui fait la grève",
+  "Un fantôme qui a peur du noir",
+  "Une vache sur une trottinette",
+  "Le chien qui a mangé les chaussettes",
+  "Une sorcière qui fait ses courses",
+  "Un robot qui pleure devant un film",
+  "Un escargot qui gagne une course",
+  "Le Père Noël en vacances à Tahiti",
+  "Une pizza qui fait du parachute",
+];

@@ -1,4 +1,5 @@
-import { connect, MODE } from "./db.js";
+import { connect } from "./db.js";
+import { initTele, blocQR, confetti } from "./commun.js";
 import { JOUEURS, ADMIN } from "./config.js";
 import * as G from "./game.js";
 import * as Snd from "./sound.js";
@@ -7,30 +8,13 @@ const app = document.getElementById("app");
 const controls = document.getElementById("controls");
 const { esc, chip } = G;
 
-document.getElementById("mode").innerHTML =
-  (MODE === "local" ? `<span class="badge">Mode démo (sans Firebase)</span> ` : "") +
-  `<button id="son" class="btn ghost small"></button>`;
-const sonBtn = document.getElementById("son");
-const majSon = () => {
-  sonBtn.textContent = !Snd.isReady() ? "🔈 Cliquer pour activer le son"
-    : Snd.isMuted() ? "🔇 Son coupé" : "🔊 Son activé";
-  sonBtn.classList.toggle("attention", !Snd.isReady());
-};
-let sonPretAuClic = false;
-sonBtn.addEventListener("pointerdown", () => (sonPretAuClic = Snd.isReady()));
-sonBtn.onclick = () => { if (sonPretAuClic) Snd.toggleMute(); else Snd.unlock(); };
-Snd.onChange(majSon);
-majSon();
-
 const db = await connect();
 let state = null;
 let lastKey = null;
 let mainAction = null;
 let autoRevealFor = null;
 
-document.getElementById("reset").onclick = () => {
-  if (confirm("Recommencer une nouvelle partie ?")) G.nouvellePartie(db);
-};
+await initTele("susceptible", { onReset: () => G.nouvellePartie(db) });
 document.addEventListener("keydown", (e) => {
   if ((e.code === "Space" || e.key === "Enter") && mainAction) { e.preventDefault(); mainAction(); }
 });
@@ -68,23 +52,11 @@ function render() {
 
 // ------------------------------- Salle d'attente -------------------------------
 function renderLobby(s) {
-  const url = new URL(".", location.href).href;
-  let qr = "";
-  if (window.qrcode) {
-    const q = qrcode(0, "M");
-    q.addData(url);
-    q.make();
-    qr = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
-  }
   const nbSugg = Object.keys(s.suggestions || {}).length;
   app.innerHTML = `
     <h1 class="title">Qui est le plus susceptible… ?</h1>
     <div class="lobby">
-      <div class="qr-box">
-        <div class="qr">${qr}</div>
-        <p class="url">${esc(url)}</p>
-        <p class="muted">Scanne avec ton téléphone pour jouer</p>
-      </div>
+      ${blocQR()}
       <div class="lobby-right">
         <h2>Joueurs</h2>
         <div class="players-grid">
@@ -297,20 +269,4 @@ function renderControls(s) {
   if (end) end.onclick = () => G.terminer(db);
   const again = document.getElementById("again");
   if (again) again.onclick = () => G.nouvellePartie(db);
-}
-
-// ------------------------------- Confettis -------------------------------
-function confetti(n) {
-  const colors = JOUEURS.map((j) => j.couleur);
-  for (let k = 0; k < n; k++) {
-    const c = document.createElement("i");
-    c.className = "confetti";
-    c.style.left = Math.random() * 100 + "vw";
-    c.style.background = colors[k % colors.length];
-    c.style.animationDuration = 2.5 + Math.random() * 2.5 + "s";
-    c.style.animationDelay = Math.random() * 0.8 + "s";
-    c.style.transform = `rotate(${Math.random() * 360}deg)`;
-    document.body.appendChild(c);
-    setTimeout(() => c.remove(), 6000);
-  }
 }

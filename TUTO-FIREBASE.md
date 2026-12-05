@@ -41,7 +41,7 @@ Le plan gratuit de Firebase (« Spark ») suffit largement.
    {
      "rules": {
        "rooms": {
-         "famille": {
+         "$salle": {
            ".read": true,
            ".write": true
          }
@@ -51,7 +51,7 @@ Le plan gratuit de Firebase (« Spark ») suffit largement.
    ```
 3. Clique sur **« Publier »**.
 
-Ces règles signifient que le jeu peut lire et écrire uniquement dans l'emplacement `rooms/famille`, et nulle part ailleurs.
+Ces règles signifient que les jeux peuvent lire et écrire uniquement dans `rooms/…` (une « salle » par jeu), et nulle part ailleurs.
 Firebase affichera peut-être un avertissement du type « vos règles sont publiques ». C'est normal pour ce jeu, tu peux l'ignorer.
 
 ---
@@ -107,12 +107,12 @@ Tu retrouves ce code à tout moment dans *Paramètres du projet > Général > Vo
 
 ## Étape 6 : Vérifier que tout marche ✅
 
-1. Ouvre **`https://TON-PSEUDO.github.io/jeu-famille/tv.html`** sur l'ordinateur.
+1. Ouvre **`https://thymike94.github.io/jeu-famille/tv.html`** sur l'ordinateur.
    - Le badge **« Mode démo (sans Firebase) »** en haut à gauche doit avoir **disparu**.
    - S'il est toujours là, recharge la page en forçant : **Ctrl + F5** (ou Cmd + Maj + R sur Mac).
 2. Scanne le QR code avec ton téléphone et touche ton prénom.
    - Ton prénom doit s'allumer sur l'écran de l'ordinateur 🎉
-3. Bonus : dans la console Firebase, onglet **Realtime Database > Données**, tu vois apparaître `rooms > famille` qui se met à jour en direct.
+3. Bonus : dans la console Firebase, onglet **Realtime Database > Données**, tu vois apparaître `rooms` (avec `salon`, `famille`, `rennes`…) qui se met à jour en direct.
 
 ---
 
@@ -130,8 +130,8 @@ Tu retrouves ce code à tout moment dans *Paramètres du projet > Général > Vo
 ---
 
 ## 🎄 Le jour J
-1. Branche l'ordinateur sur la télé, ouvre `tv.html` et mets en **plein écran** (touche F11).
+1. Branche l'ordinateur sur la télé, ouvre `tv.html` (le **menu des jeux**) et mets en **plein écran** (touche F11).
 2. Clique sur **« Activer le son »**.
-3. Tout le monde scanne le QR code. Ceux qui veulent peuvent proposer des questions secrètes.
-4. Toto lance la partie depuis son téléphone (ou en appuyant sur **Espace** sur l'ordinateur).
+3. Tout le monde scanne le QR code **une seule fois** : les téléphones suivent ensuite automatiquement le jeu affiché sur la télé.
+4. Clique sur un jeu dans le menu. Toto peut lancer chaque partie depuis son téléphone (ou en appuyant sur **Espace** sur l'ordinateur). Le bouton **🏠 Menu** en haut à gauche ramène au choix des jeux.
 5. Amusez-vous bien ! 🎉

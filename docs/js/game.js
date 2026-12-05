@@ -1,15 +1,8 @@
 // Règles du jeu, calculs et actions partagés entre la télé et les téléphones.
 import { JOUEURS, QUESTIONS, QUESTIONS_PAR_PARTIE, REVELATION_TOUTES_LES } from "./config.js";
 
-export const esc = (s) =>
-  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-export const joueur = (nom) => JOUEURS.find((j) => j.nom === nom) || { nom, couleur: "#ccc", emoji: "🙂" };
-
-export const chip = (nom, extra = "") => {
-  const j = joueur(nom);
-  return `<span class="chip ${extra}" style="--c:${j.couleur}">${j.emoji} ${esc(j.nom)}</span>`;
-};
+export { esc, joueur, chip, shuffle, joined } from "./commun.js";
+import { shuffle, joined, esc, joueur } from "./commun.js";
 
 export function phrase(fin) {
   const t = String(fin || "").trim();
@@ -27,16 +20,6 @@ export function nettoyerSuggestion(texte) {
     .trim();
 }
 
-export function shuffle(a) {
-  const b = [...a];
-  for (let i = b.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [b[i], b[j]] = [b[j], b[i]];
-  }
-  return b;
-}
-
-export const joined = (s) => JOUEURS.map((j) => j.nom).filter((n) => s?.players?.[n]);
 export const votesOf = (s, i) => s?.votes?.["q" + i] || {};
 export const isRevelation = (i) => (i + 1) % REVELATION_TOUTES_LES === 0;
 

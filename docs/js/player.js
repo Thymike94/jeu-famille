@@ -1,13 +1,12 @@
-import { connect, MODE } from "./db.js";
-import { JOUEURS, ADMIN } from "./config.js";
+import { connect } from "./db.js";
+import { ADMIN } from "./config.js";
 import * as G from "./game.js";
+import { getMe, setMe, suivreSalon, ecranChoix, barreMoi } from "./commun.js";
 
 const app = document.getElementById("app");
 const { esc, chip } = G;
-const STORE = "jeu-famille-moi";
-// En mode démo, ?joueur=Toto permet d'ouvrir plusieurs joueurs dans le même navigateur
-const forced = new URLSearchParams(location.search).get("joueur");
-let me = forced || (MODE === "firebase" ? localStorage.getItem(STORE) : sessionStorage.getItem(STORE));
+let me = getMe();
+suivreSalon("susceptible");
 
 const db = await connect();
 let state = null;
@@ -15,7 +14,6 @@ let lastKey = null;
 
 function choisir(nom) {
   me = nom;
-  (MODE === "firebase" ? localStorage : sessionStorage).setItem(STORE, nom);
   G.join(db, nom);
   lastKey = null;
   render();
@@ -39,7 +37,7 @@ function render() {
 
   if (!me) return renderChoix();
   const isAdmin = me === ADMIN;
-  let html = `<div class="me-bar">${chip(me)} <button class="link" id="change">changer</button></div>`;
+  let html = barreMoi(me);
 
   if (s.phase === "lobby") {
     html += `
@@ -97,18 +95,12 @@ function render() {
 }
 
 function renderChoix() {
-  app.innerHTML = `
-    <h1 class="p-title">Qui es-tu ? 🤔</h1>
-    <div class="vote-grid">
-      ${JOUEURS.map((j) => `<button class="vote" data-me="${esc(j.nom)}" style="--c:${j.couleur}">
-        <span class="v-emoji">${j.emoji}</span>${esc(j.nom)}</button>`).join("")}
-    </div>`;
-  app.querySelectorAll("[data-me]").forEach((b) => (b.onclick = () => choisir(b.dataset.me)));
+  ecranChoix(app, choisir);
 }
 
 function bind() {
   const on = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
-  on("change", () => { me = null; lastKey = null; render(); });
+  on("change", () => { me = null; setMe(null); lastKey = null; render(); });
   on("admin-start", () => G.startGame(db, state));
   on("admin-reveal", () => G.reveler(db));
   on("admin-next", () => G.suivant(db, state));

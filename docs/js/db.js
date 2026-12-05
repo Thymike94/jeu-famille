@@ -1,31 +1,39 @@
 // Accès aux données : Firebase Realtime Database, ou mode démo local
 // (localStorage, plusieurs onglets du même navigateur) si config vide.
+// Chaque jeu a sa propre "salle" (rooms/<nom>).
 import { firebaseConfig } from "./config.js";
 
-const ROOM = "rooms/famille";
 const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
 
 export const MODE =
   firebaseConfig && firebaseConfig.apiKey && firebaseConfig.databaseURL ? "firebase" : "local";
 
-export async function connect() {
-  return MODE === "firebase" ? connectFirebase() : connectLocal();
+let fb = null;
+async function firebase() {
+  if (!fb) {
+    const { initializeApp } = await import(FB + "firebase-app.js");
+    const mod = await import(FB + "firebase-database.js");
+    fb = { mod, db: mod.getDatabase(initializeApp(firebaseConfig)) };
+  }
+  return fb;
 }
 
-async function connectFirebase() {
-  const { initializeApp } = await import(FB + "firebase-app.js");
-  const { getDatabase, ref, onValue, update, set } = await import(FB + "firebase-database.js");
-  const db = getDatabase(initializeApp(firebaseConfig));
-  const room = ref(db, ROOM);
+export async function connect(salle = "famille") {
+  return MODE === "firebase" ? connectFirebase(salle) : connectLocal(salle);
+}
+
+async function connectFirebase(salle) {
+  const { mod, db } = await firebase();
+  const room = mod.ref(db, "rooms/" + salle);
   return {
-    subscribe: (cb) => onValue(room, (snap) => cb(snap.val())),
-    update: (changes) => update(room, changes),
-    reset: (value) => set(room, value),
+    subscribe: (cb) => mod.onValue(room, (snap) => cb(snap.val())),
+    update: (changes) => mod.update(room, changes),
+    reset: (value) => mod.set(room, value),
   };
 }
 
-function connectLocal() {
-  const KEY = "jeu-famille-demo";
+function connectLocal(salle) {
+  const KEY = "jeu-famille-demo-" + salle;
   const listeners = new Set();
   const read = () => JSON.parse(localStorage.getItem(KEY) || "null");
   const write = (v) => localStorage.setItem(KEY, JSON.stringify(v));
